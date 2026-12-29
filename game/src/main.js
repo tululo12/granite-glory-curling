@@ -45,17 +45,17 @@ function text(str, x, y, size, color, align, weight) {
 
 /* ---- arena: floodlit stands, crowd, banners, gleaming ice ---- */
 function drawArena(t) {
-  ctx.fillStyle = grad(0, 0, 0, 300, [[0, '#8fe3ff'], [0.6, '#c9f4ff'], [1, '#eafcff']]);
+  ctx.fillStyle = grad(0, 0, 0, 300, [[0, '#d8f6ff'], [0.6, '#eefcff'], [1, '#eafcff']]);
   ctx.fillRect(0, 0, W, 300);
   // crowd tiers on bright daylight stands, saturated fans
   for (let row = 0; row < 7; row++) {
     const y = 66 + row * 27;
-    ctx.fillStyle = row % 2 ? 'rgba(190,240,255,0.92)' : 'rgba(225,250,255,0.92)';
+    ctx.fillStyle = row % 2 ? 'rgba(230,250,255,0.95)' : 'rgba(248,254,255,0.95)';
     ctx.fillRect(0, y - 13, W, 26);
     seed = 4000 + row * 131;
     for (let i = 0; i < 150; i++) {
       const x = rnd() * W, bob = Math.sin(t * 3 + i * 1.7 + row) * 2.2;
-      const cols = ['#ffd23e', '#ff4d6d', '#3ee6ff', '#ffffff', '#ff8c2e', '#7dff6a', '#c792ff'];
+      const cols = ['#ffe14d', '#ff7a5c', '#3ee6ff', '#ffc83a', '#ff8c2e', '#52ff8f', '#c792ff'];
       ctx.fillStyle = cols[(i + row * 3) % cols.length];
       ctx.beginPath(); ctx.arc(x, y + bob, 5.2, 0, Math.PI * 2); ctx.fill();
       ctx.fillRect(x - 5, y + 4 + bob, 10, 8);
@@ -75,7 +75,7 @@ function drawArena(t) {
     rrect(fx - 42, 12, 84, 44, 8, null, '#9fd4ff', 3);
   }
   // championship banners
-  const banners = [['GRANITE', '#ffe14d'], ['GLORY', '#ffffff'], ['CURLING', '#5ee7ff'], ['FINAL', '#7dffb0']];
+  const banners = [['GRANITE', '#ff864e'], ['GLORY', '#ffc83a'], ['CURLING', '#7adfff'], ['FINAL', '#3ee6e0']];
   banners.forEach(([word, col], i) => {
     const x = 215 + i * 285;
     ctx.fillStyle = col; ctx.fillRect(x - 105, 258, 210, 40);
@@ -83,7 +83,7 @@ function drawArena(t) {
     text(word, x, 279, 27, '#ffffff');
   });
   // the ice sheet, bright and saturated so stones pop
-  ctx.fillStyle = grad(0, 298, 0, H, [[0, '#e6fbff'], [0.35, '#ffffff'], [0.75, '#ffffff'], [1, '#eafcff']]);
+  ctx.fillStyle = grad(0, 298, 0, H, [[0, '#f4feff'], [0.35, '#ffffff'], [0.75, '#ffffff'], [1, '#eafcff']]);
   ctx.fillRect(0, 298, W, H - 298);
   // pebbled ice sparkle
   seed = 991;
@@ -93,29 +93,29 @@ function drawArena(t) {
     ctx.fillRect(x, y, 3.4, 2.2);
   }
   // lane lines: centre line, hog line, tee line, back line
-  ctx.strokeStyle = '#0b3d91'; ctx.lineWidth = 5;
+  ctx.strokeStyle = '#1450a0'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.moveTo(30, 540); ctx.lineTo(1250, 500); ctx.stroke();
-  ctx.strokeStyle = '#d90429'; ctx.lineWidth = 9;
+  ctx.strokeStyle = '#ff6a4a'; ctx.lineWidth = 9;
   ctx.beginPath(); ctx.moveTo(395, 330); ctx.lineTo(415, 700); ctx.stroke();
-  ctx.strokeStyle = '#0b3d91'; ctx.lineWidth = 6;
+  ctx.strokeStyle = '#1450a0'; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(HOUSE.x, 320); ctx.lineTo(HOUSE.x, 690); ctx.stroke();
-  ctx.strokeStyle = '#ffb703';
+  ctx.strokeStyle = '#ffc83a';
   ctx.beginPath(); ctx.moveTo(1185, 330); ctx.lineTo(1195, 690); ctx.stroke();
   // side boards with sponsor stripes
-  ctx.fillStyle = '#ffe14d'; ctx.fillRect(0, 690, W, 30);
+  ctx.fillStyle = '#8fe3ff'; ctx.fillRect(0, 690, W, 30);
   const ads = ['ICE!', 'SWEEP!', 'BUTTON!', 'GRANITE!', 'GLORY!', 'HURRY HARD!'];
   ads.forEach((a, i) => text(a, 110 + i * 215, 706, 21, ['#ffffff', '#ffffff', '#ffffff'][i % 3]));
 }
 
 /* ---- the house: giant concentric target, readable at a glance ---- */
 function drawHouse(pulse) {
-  const cols = ['#0077ff', '#ffffff', '#d90429', '#ffffff'];
+  const cols = ['#5cc8ff', '#ffffff', '#ff7a5c', '#ffffff'];
   for (let i = 0; i < 4; i++) {
     const r = RING[i] * (1 + (pulse || 0) * 0.012 * Math.sin(performance.now() / 280 - i));
     ellipse(HOUSE.x, HOUSE.y, r, r * 0.62, cols[i], '#06275e', 5);
   }
-  ellipse(HOUSE.x, HOUSE.y, 11, 7, '#d90429', '#06275e', 3);
-  text('THE HOUSE', HOUSE.x, HOUSE.y + 112, 25, '#0b3d91');
+  ellipse(HOUSE.x, HOUSE.y, 11, 7, '#ff6a4a', '#06275e', 3);
+  text('THE HOUSE', HOUSE.x, HOUSE.y + 112, 25, '#1450a0');
 }
 
 /* ---- a granite stone: polished body, bold handle, hard outline ---- */
@@ -123,8 +123,8 @@ function drawStone(x, y, r, team, spin, lift) {
   const yy = y - (lift || 0);
   ellipse(x, y + r * 0.42, r * 1.02, r * 0.30, 'rgba(10,60,130,0.35)');
   const body = ctx.createRadialGradient(x - r * 0.35, yy - r * 0.45, r * 0.15, x, yy, r * 1.15);
-  body.addColorStop(0, '#f4f7fa'); body.addColorStop(0.45, '#aeb9c6');
-  body.addColorStop(0.8, '#5d6b7d'); body.addColorStop(1, '#33404f');
+  body.addColorStop(0, '#f4f7fa'); body.addColorStop(0.45, '#d5dde6');
+  body.addColorStop(0.8, '#93a5b8'); body.addColorStop(1, '#5d7186');
   ellipse(x, yy, r, r * 0.78, body, '#0a1c38', Math.max(4, r / 8));
   // speckled granite
   seed = Math.floor(x * 3 + y);
@@ -136,8 +136,8 @@ function drawStone(x, y, r, team, spin, lift) {
     ctx.fill();
   }
   // coloured band + handle, the team identity
-  const col = team === 'red' ? '#e8002d' : '#ffb703';
-  const dark = team === 'red' ? '#8f001b' : '#b57a00';
+  const col = team === 'red' ? '#ff7a3c' : '#ffc83a';
+  const dark = team === 'red' ? '#d94f16' : '#e09a00';
   ellipse(x, yy - r * 0.18, r * 0.72, r * 0.40, col, '#0a1c38', Math.max(3, r / 11));
   ctx.save();
   ctx.translate(x, yy - r * 0.30); ctx.rotate(spin || 0);
@@ -166,7 +166,7 @@ function drawCurler(x, y, s, kit, pose, t) {
     // broom shaft + head on the ice
     ctx.strokeStyle = '#7a4a12'; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(44, -92); ctx.lineTo(96, 6); ctx.stroke();
-    rrect(66, -4, 62, 17, 6, '#ffd23e', dark, 4);
+    rrect(66, -4, 62, 17, 6, '#ffe14d', dark, 4);
     ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(42, -122, 19, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = dark; ctx.lineWidth = 4; ctx.stroke();
     ctx.fillStyle = kit; ctx.beginPath(); ctx.arc(42, -130, 20, Math.PI, Math.PI * 2); ctx.fill();
@@ -197,7 +197,7 @@ function drawCurler(x, y, s, kit, pose, t) {
     ctx.beginPath(); ctx.moveTo(0, -106); ctx.lineTo(-40, -76); ctx.stroke();
     ctx.strokeStyle = '#7a4a12'; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(48, -196); ctx.lineTo(48, -96); ctx.stroke();
-    rrect(20, -216, 56, 20, 6, '#ffd23e', dark, 4);
+    rrect(20, -216, 56, 20, 6, '#ffe14d', dark, 4);
     ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(4, -140, 19, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = dark; ctx.lineWidth = 4; ctx.stroke();
     ctx.fillStyle = kit; ctx.beginPath(); ctx.arc(4, -148, 20, Math.PI, Math.PI * 2); ctx.fill();
@@ -331,26 +331,26 @@ function aiThrow() {
 /* ---- HUD: scoreboard, end, stones, power ---- */
 function drawHUD() {
   rrect(24, 16, 470, 86, 16, 'rgba(255,255,255,0.96)', '#0a1c38', 4);
-  text('YOU  ' + G.score.red, 128, 48, 40, '#ff3355');
+  text('YOU  ' + G.score.red, 128, 48, 40, '#ff6a4a');
   text('—', 248, 48, 40, '#ffffff');
-  text(G.score.gold + '  RIVAL', 382, 48, 40, '#ffb703');
+  text(G.score.gold + '  RIVAL', 382, 48, 40, '#ffc83a');
   text('END ' + Math.min(G.end, 4) + ' / 4', 128, 84, 22, '#ffffff');
   for (let i = 0; i < 8; i++) {
     const x = 232 + i * 30;
-    ellipse(x, 84, 11, 8, i < G.thrown ? (i % 2 ? '#ffb703' : '#e8002d') : 'rgba(255,255,255,0.25)', '#0a1c38', 2);
+    ellipse(x, 84, 11, 8, i < G.thrown ? (i % 2 ? '#ffc83a' : '#ff7a3c') : 'rgba(255,255,255,0.25)', '#0a1c38', 2);
   }
   rrect(180, 634, 920, 46, 14, 'rgba(255,255,255,0.96)', '#0a1c38', 3);
   text(G.msg, 640, 658, 24, '#ffffff');
   if (G.phase === 'aim') {
     rrect(60, 380, 34, 250, 12, 'rgba(255,255,255,0.92)', '#0a1c38', 3);
     const ph = 238 * G.power;
-    ctx.fillStyle = grad(0, 618, 0, 392, [[0, '#06d6a0'], [0.6, '#ffd23e'], [1, '#e8002d']]);
+    ctx.fillStyle = grad(0, 618, 0, 392, [[0, '#06d6a0'], [0.6, '#ffe14d'], [1, '#ff7a3c']]);
     ctx.fillRect(66, 618 - ph, 22, ph);
     text('POWER', 77, 356, 19, '#ffffff');
   }
   if (G.phase === 'slide') {
     text(G.sweep > 0.1 ? 'SWEEPING! HURRY HARD!' : 'HOLD SPACE / CLICK TO SWEEP!',
-      640, 150, 34, G.sweep > 0.1 ? '#ffd23e' : '#ffffff');
+      640, 150, 34, G.sweep > 0.1 ? '#ffe14d' : '#ffffff');
   }
 }
 
@@ -363,15 +363,15 @@ function drawCover(t) {
     [HOUSE.x - 118, HOUSE.y + 44, 'gold', 36], [820, 520, 'red', 36],
     [640, 470, 'red', 34], [470, 560, 'gold', 34],
   ]);
-  drawCurler(560, 560, 1.25, '#e8002d', 'sweep', t);
-  drawCurler(700, 470, 1.15, '#e8002d', 'sweep', t + 2);
+  drawCurler(560, 560, 1.25, '#ff7a3c', 'sweep', t);
+  drawCurler(700, 470, 1.15, '#ff7a3c', 'sweep', t + 2);
   iceSpray(680, 545, 26, t); iceSpray(820, 455, 20, t + 1);
-  drawCurler(HOUSE.x + 173, HOUSE.y + 78, 1.05, '#ffb703', 'skip', t);
-  drawCurler(215, 610, 1.3, '#e8002d', 'throw', t);
+  drawCurler(HOUSE.x + 173, HOUSE.y + 78, 1.05, '#ffc83a', 'skip', t);
+  drawCurler(215, 610, 1.3, '#ff7a3c', 'throw', t);
   drawStone(300, 566, 40, 'red', 0.4);
-  text('GRANITE GLORY', 640, 118, 92, '#ffd23e');
+  text('GRANITE GLORY', 640, 118, 92, '#ffe14d');
   text('CHAMPIONSHIP CURLING', 640, 182, 44, '#ffffff');
-  rrect(390, 596, 500, 52, 16, '#ffe14d', '#0a1c38', 4);
+  rrect(390, 596, 500, 52, 16, '#ff864e', '#0a1c38', 4);
   text('DRAW · GUARD · TAKE OUT · SWEEP!', 640, 623, 27, '#ffffff');
 }
 function drawThrow(t) {
@@ -383,13 +383,13 @@ function drawThrow(t) {
     const p = i / 26;
     const x = lerp(HACK.x + 60, HOUSE.x - 10, p);
     const y = lerp(HACK.y - 6, HOUSE.y + 4, p) + Math.sin(p * Math.PI) * -34;
-    ellipse(x, y, 9 - p * 3, 6 - p * 2, i % 2 ? '#e8002d' : '#ffffff', '#0a1c38', 2);
+    ellipse(x, y, 9 - p * 3, 6 - p * 2, i % 2 ? '#ff7a3c' : '#ffffff', '#0a1c38', 2);
   }
-  drawCurler(210, 618, 1.55, '#e8002d', 'throw', t);
+  drawCurler(210, 618, 1.55, '#ff7a3c', 'throw', t);
   drawStone(312, 562, 46, 'red', 0.4);
-  drawCurler(430, 600, 1.2, '#e8002d', 'sweep', t);
-  drawCurler(540, 520, 1.1, '#e8002d', 'sweep', t + 1);
-  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#ffb703', 'skip', t);
+  drawCurler(430, 600, 1.2, '#ff7a3c', 'sweep', t);
+  drawCurler(540, 520, 1.1, '#ff7a3c', 'sweep', t + 1);
+  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#ffc83a', 'skip', t);
   G.phase = 'aim'; G.power = 0.78; G.msg = 'RELEASE AT THE PERFECT WEIGHT…';
   drawHUD();
   text('THE DELIVERY', 640, 118, 64, '#ffffff');
@@ -401,13 +401,13 @@ function drawSweep(t) {
   for (let i = 1; i <= 5; i++)
     ellipse(660 - i * 46, 540 - i * 7, 44 - i * 4, 30 - i * 3, 'rgba(160,220,255,' + (0.34 - i * 0.05) + ')');
   drawStone(660, 540, 58, 'red', t * 2);
-  drawCurler(560, 585, 1.6, '#e8002d', 'sweep', t);
-  drawCurler(790, 500, 1.45, '#e8002d', 'sweep', t + 2);
+  drawCurler(560, 585, 1.6, '#ff7a3c', 'sweep', t);
+  drawCurler(790, 500, 1.45, '#ff7a3c', 'sweep', t + 2);
   iceSpray(700, 560, 44, t); iceSpray(880, 492, 36, t + 1);
-  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#e8002d', 'skip', t);
+  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#ff7a3c', 'skip', t);
   G.phase = 'slide'; G.sweep = 1; G.msg = 'SWEEP! SWEEP! CARRY IT TO THE BUTTON!';
   drawHUD();
-  text('HURRY HARD!', 640, 118, 72, '#ffd23e');
+  text('HURRY HARD!', 640, 118, 72, '#ffe14d');
 }
 function drawVictory(t) {
   drawArena(t); drawHouse(1);
@@ -416,18 +416,18 @@ function drawVictory(t) {
     [HOUSE.x + 84, HOUSE.y - 30, 'red', 40], [HOUSE.x + 150, HOUSE.y + 66, 'gold', 36],
     [HOUSE.x - 168, HOUSE.y - 44, 'gold', 36],
   ]);
-  drawCurler(430, 600, 1.5, '#e8002d', 'skip', t);
-  drawCurler(600, 620, 1.4, '#e8002d', 'skip', t + 1);
-  drawCurler(760, 600, 1.5, '#e8002d', 'sweep', t);
+  drawCurler(430, 600, 1.5, '#ff7a3c', 'skip', t);
+  drawCurler(600, 620, 1.4, '#ff7a3c', 'skip', t + 1);
+  drawCurler(760, 600, 1.5, '#ff7a3c', 'sweep', t);
   // confetti storm
   seed = 31337;
   for (let i = 0; i < 240; i++) {
     const x = rnd() * W, y = (rnd() * H + t * 130 * (0.5 + rnd())) % H;
     ctx.save(); ctx.translate(x, y); ctx.rotate(rnd() * 6.28 + t * 3);
-    ctx.fillStyle = ['#ffd23e', '#ff4d6d', '#3ee6ff', '#06d6a0', '#ffffff'][i % 5];
+    ctx.fillStyle = ['#ffe14d', '#ff4d6d', '#3ee6ff', '#06d6a0', '#ffffff'][i % 5];
     ctx.fillRect(-7, -3, 14, 6); ctx.restore();
   }
-  text('CHAMPIONS!', 640, 112, 88, '#ffd23e');
+  text('CHAMPIONS!', 640, 112, 88, '#ffe14d');
   rrect(340, 150, 600, 74, 18, 'rgba(255,255,255,0.97)', '#0a1c38', 5);
   text('YOU WIN 7 — 3 · THREE ON THE BUTTON!', 640, 188, 34, '#ffffff');
 }
@@ -438,29 +438,29 @@ function drawGame(t) {
       const p = i / 24;
       const x = lerp(HACK.x + 46, HOUSE.x, p);
       const y = lerp(HACK.y, G.aimY, p) + Math.sin(p * Math.PI) * -26;
-      ellipse(x, y, 8 - p * 3, 5 - p * 2, i % 2 ? '#e8002d' : '#ffffff', '#0a1c38', 2);
+      ellipse(x, y, 8 - p * 3, 5 - p * 2, i % 2 ? '#ff7a3c' : '#ffffff', '#0a1c38', 2);
     }
-    drawCurler(205, 612, 1.45, '#e8002d', 'throw', t);
+    drawCurler(205, 612, 1.45, '#ff7a3c', 'throw', t);
     drawStone(HACK.x + 58, HACK.y + 16, 40, 'red', 0.4);
   }
   for (const s of G.stones) if (!s.out) drawStone(s.x, s.y, STONE_R, s.team, s.spin);
   const moving = G.stones.find(s => s.moving);
   if (moving) {
-    drawCurler(moving.x - 105, moving.y + 52, 1.25, moving.team === 'red' ? '#e8002d' : '#ffb703', 'sweep', t);
-    drawCurler(moving.x + 118, moving.y - 26, 1.15, moving.team === 'red' ? '#e8002d' : '#ffb703', 'sweep', t + 2);
+    drawCurler(moving.x - 105, moving.y + 52, 1.25, moving.team === 'red' ? '#ff7a3c' : '#ffc83a', 'sweep', t);
+    drawCurler(moving.x + 118, moving.y - 26, 1.15, moving.team === 'red' ? '#ff7a3c' : '#ffc83a', 'sweep', t + 2);
     if (G.sweep > 0.1) iceSpray(moving.x + 40, moving.y + 18, 30, t);
   }
-  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#ffb703', 'skip', t);
+  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#ffc83a', 'skip', t);
   drawHUD();
   if (G.phase === 'over') {
     ctx.fillStyle = 'rgba(4,18,48,0.55)'; ctx.fillRect(0, 0, W, H);
     const won = G.score.red > G.score.gold;
     text(won ? 'CHAMPIONS!' : G.score.red === G.score.gold ? 'DEAD HEAT!' : 'RIVAL TAKES IT',
-      640, 300, 92, won ? '#ffd23e' : '#ffffff');
+      640, 300, 92, won ? '#ffe14d' : '#ffffff');
     text('FINAL  YOU ' + G.score.red + ' — ' + G.score.gold + ' RIVAL', 640, 392, 46, '#ffffff');
     text('CLICK TO PLAY AGAIN', 640, 470, 32, '#3ee6ff');
   }
-  if (G.phase === 'end') text(G.lastScored, 640, 250, 58, '#ffd23e');
+  if (G.phase === 'end') text(G.lastScored, 640, 250, 58, '#ffe14d');
 }
 
 /* ---- input ---- */
