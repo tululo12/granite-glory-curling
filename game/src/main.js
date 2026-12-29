@@ -45,12 +45,12 @@ function text(str, x, y, size, color, align, weight) {
 
 /* ---- arena: floodlit stands, crowd, banners, gleaming ice ---- */
 function drawArena(t) {
-  ctx.fillStyle = grad(0, 0, 0, 300, [[0, '#04102e'], [0.6, '#0a2a66'], [1, '#1450a8']]);
+  ctx.fillStyle = grad(0, 0, 0, 300, [[0, '#8fe3ff'], [0.6, '#c9f4ff'], [1, '#eafcff']]);
   ctx.fillRect(0, 0, W, 300);
-  // crowd tiers
+  // crowd tiers on bright daylight stands, saturated fans
   for (let row = 0; row < 7; row++) {
     const y = 66 + row * 27;
-    ctx.fillStyle = row % 2 ? 'rgba(10,40,100,0.85)' : 'rgba(16,58,140,0.85)';
+    ctx.fillStyle = row % 2 ? 'rgba(190,240,255,0.92)' : 'rgba(225,250,255,0.92)';
     ctx.fillRect(0, y - 13, W, 26);
     seed = 4000 + row * 131;
     for (let i = 0; i < 150; i++) {
@@ -75,15 +75,15 @@ function drawArena(t) {
     rrect(fx - 42, 12, 84, 44, 8, null, '#9fd4ff', 3);
   }
   // championship banners
-  const banners = [['GRANITE', '#d90429'], ['GLORY', '#ffb703'], ['CURLING', '#0077ff'], ['FINAL', '#06d6a0']];
+  const banners = [['GRANITE', '#ffe14d'], ['GLORY', '#ffffff'], ['CURLING', '#5ee7ff'], ['FINAL', '#7dffb0']];
   banners.forEach(([word, col], i) => {
     const x = 215 + i * 285;
     ctx.fillStyle = col; ctx.fillRect(x - 105, 258, 210, 40);
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.strokeRect(x - 105, 258, 210, 40);
+    ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 4; ctx.strokeRect(x - 105, 258, 210, 40);
     text(word, x, 279, 27, '#ffffff');
   });
   // the ice sheet, bright and saturated so stones pop
-  ctx.fillStyle = grad(0, 298, 0, H, [[0, '#bfe9ff'], [0.35, '#e8f8ff'], [0.75, '#ffffff'], [1, '#cdefff']]);
+  ctx.fillStyle = grad(0, 298, 0, H, [[0, '#e6fbff'], [0.35, '#ffffff'], [0.75, '#ffffff'], [1, '#eafcff']]);
   ctx.fillRect(0, 298, W, H - 298);
   // pebbled ice sparkle
   seed = 991;
@@ -102,9 +102,9 @@ function drawArena(t) {
   ctx.strokeStyle = '#ffb703';
   ctx.beginPath(); ctx.moveTo(1185, 330); ctx.lineTo(1195, 690); ctx.stroke();
   // side boards with sponsor stripes
-  ctx.fillStyle = '#07275e'; ctx.fillRect(0, 690, W, 30);
+  ctx.fillStyle = '#ffe14d'; ctx.fillRect(0, 690, W, 30);
   const ads = ['ICE!', 'SWEEP!', 'BUTTON!', 'GRANITE!', 'GLORY!', 'HURRY HARD!'];
-  ads.forEach((a, i) => text(a, 110 + i * 215, 706, 21, ['#ffd23e', '#3ee6ff', '#ff4d6d'][i % 3]));
+  ads.forEach((a, i) => text(a, 110 + i * 215, 706, 21, ['#ffffff', '#ffffff', '#ffffff'][i % 3]));
 }
 
 /* ---- the house: giant concentric target, readable at a glance ---- */
@@ -330,19 +330,19 @@ function aiThrow() {
 
 /* ---- HUD: scoreboard, end, stones, power ---- */
 function drawHUD() {
-  rrect(24, 16, 470, 86, 16, 'rgba(4,22,58,0.92)', '#ffd23e', 4);
-  text('YOU  ' + G.score.red, 128, 48, 40, '#ff4d6d');
+  rrect(24, 16, 470, 86, 16, 'rgba(255,255,255,0.96)', '#0a1c38', 4);
+  text('YOU  ' + G.score.red, 128, 48, 40, '#ff3355');
   text('—', 248, 48, 40, '#ffffff');
   text(G.score.gold + '  RIVAL', 382, 48, 40, '#ffb703');
-  text('END ' + Math.min(G.end, 4) + ' / 4', 128, 84, 22, '#bfe9ff');
+  text('END ' + Math.min(G.end, 4) + ' / 4', 128, 84, 22, '#ffffff');
   for (let i = 0; i < 8; i++) {
     const x = 232 + i * 30;
     ellipse(x, 84, 11, 8, i < G.thrown ? (i % 2 ? '#ffb703' : '#e8002d') : 'rgba(255,255,255,0.25)', '#0a1c38', 2);
   }
-  rrect(180, 634, 920, 46, 14, 'rgba(4,22,58,0.90)', '#3ee6ff', 3);
+  rrect(180, 634, 920, 46, 14, 'rgba(255,255,255,0.96)', '#0a1c38', 3);
   text(G.msg, 640, 658, 24, '#ffffff');
   if (G.phase === 'aim') {
-    rrect(60, 380, 34, 250, 12, 'rgba(4,22,58,0.85)', '#ffffff', 3);
+    rrect(60, 380, 34, 250, 12, 'rgba(255,255,255,0.92)', '#0a1c38', 3);
     const ph = 238 * G.power;
     ctx.fillStyle = grad(0, 618, 0, 392, [[0, '#06d6a0'], [0.6, '#ffd23e'], [1, '#e8002d']]);
     ctx.fillRect(66, 618 - ph, 22, ph);
@@ -371,7 +371,7 @@ function drawCover(t) {
   drawStone(300, 566, 40, 'red', 0.4);
   text('GRANITE GLORY', 640, 118, 92, '#ffd23e');
   text('CHAMPIONSHIP CURLING', 640, 182, 44, '#ffffff');
-  rrect(390, 596, 500, 52, 16, '#e8002d', '#ffffff', 4);
+  rrect(390, 596, 500, 52, 16, '#ffe14d', '#0a1c38', 4);
   text('DRAW · GUARD · TAKE OUT · SWEEP!', 640, 623, 27, '#ffffff');
 }
 function drawThrow(t) {
@@ -428,7 +428,7 @@ function drawVictory(t) {
     ctx.fillRect(-7, -3, 14, 6); ctx.restore();
   }
   text('CHAMPIONS!', 640, 112, 88, '#ffd23e');
-  rrect(340, 150, 600, 74, 18, 'rgba(4,22,58,0.94)', '#ffd23e', 5);
+  rrect(340, 150, 600, 74, 18, 'rgba(255,255,255,0.97)', '#0a1c38', 5);
   text('YOU WIN 7 — 3 · THREE ON THE BUTTON!', 640, 188, 34, '#ffffff');
 }
 function drawGame(t) {
