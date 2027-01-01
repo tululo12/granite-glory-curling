@@ -14,12 +14,13 @@ function rr(a, b) { return a + rnd() * (b - a); }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
-/* The sheet: a long ice lane seen in cinematic side-perspective.
+/* The sheet, poster close-up: a GIANT house fills the right half,
+   giant curlers crowd the foreground, mega banners cap the arena.
    The house (target) sits right, the hack (launch) sits left. */
-const HOUSE = { x: 1015, y: 470 };
-const HACK = { x: 150, y: 545 };
-const RING = [150, 108, 66, 26];           // house ring radii, outer to button
-const STONE_R = 34;
+const HOUSE = { x: 925, y: 505 };
+const HACK = { x: 150, y: 560 };
+const RING = [238, 170, 104, 42];          // giant house rings, outer to button
+const STONE_R = 42;
 
 function grad(x0, y0, x1, y1, stops) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
@@ -39,26 +40,26 @@ function rrect(x, y, w, h, r, fill, stroke, lw) {
 function text(str, x, y, size, color, align, weight) {
   ctx.font = (weight || 900) + ' ' + size + 'px "Arial Black", Arial, sans-serif';
   ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
-  ctx.lineWidth = Math.max(3, size / 7); ctx.strokeStyle = 'rgba(4,18,48,0.92)';
+  ctx.lineWidth = Math.max(3, size / 16); ctx.strokeStyle = 'rgba(4,18,48,0.92)';
   ctx.strokeText(str, x, y); ctx.fillStyle = color; ctx.fillText(str, x, y);
 }
 
 /* ---- arena: floodlit stands, crowd, banners, gleaming ice ---- */
 function drawArena(t) {
-  ctx.fillStyle = grad(0, 0, 0, 300, [[0, '#7fdcff'], [0.6, '#bdf0ff'], [1, '#eafcff']]);
+  ctx.fillStyle = grad(0, 0, 0, 300, [[0, '#9fe8ff'], [0.6, '#b8f0ff'], [1, '#d8f7ff']]);
   ctx.fillRect(0, 0, W, 300);
-  // crowd tiers on saturated daylight stands, dense jewel-bright fans
-  for (let row = 0; row < 7; row++) {
-    const y = 66 + row * 27;
-    ctx.fillStyle = row % 2 ? 'rgba(160,225,255,0.95)' : 'rgba(205,245,255,0.95)';
+  // crowd tiers compressed above the mega banners, dense jewel fans
+  for (let row = 0; row < 5; row++) {
+    const y = 44 + row * 27;
+    ctx.fillStyle = row % 2 ? 'rgba(160,225,255,0.95)' : 'rgba(210,248,255,0.95)';
     ctx.fillRect(0, y - 13, W, 26);
     seed = 4000 + row * 131;
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 170; i++) {
       const x = rnd() * W, bob = Math.sin(t * 3 + i * 1.7 + row) * 2.2;
-      const cols = ['#ffd23e', '#ff2e63', '#00c2ff', '#ffb703', '#ff6b00', '#00e676', '#9d4dff'];
+      const cols = ['#ffd23e', '#ff4d6d', '#00c2ff', '#ffb703', '#ff6b00', '#00e676', '#9d4dff'];
       ctx.fillStyle = cols[(i + row * 3) % cols.length];
-      ctx.beginPath(); ctx.arc(x, y + bob, 5.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(x - 5, y + 4 + bob, 10, 8);
+      ctx.beginPath(); ctx.arc(x, y + bob, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(x - 6, y + 5 + bob, 12, 9);
     }
   }
   // floodlight towers with glow cones
@@ -74,13 +75,13 @@ function drawArena(t) {
     }
     rrect(fx - 42, 12, 84, 44, 8, null, '#9fd4ff', 3);
   }
-  // championship banners
-  const banners = [['GRANITE', '#e8002d'], ['GLORY', '#ffb703'], ['CURLING', '#0077ff'], ['FINAL', '#00c853']];
+  // MEGA championship banners: a dominant saturated band capping the ice
+  const banners = [['GRANITE', '#ff4d6d'], ['GLORY', '#ffb703'], ['CURLING', '#00c2ff'], ['FINAL', '#00e676']];
   banners.forEach(([word, col], i) => {
-    const x = 215 + i * 285;
-    ctx.fillStyle = col; ctx.fillRect(x - 118, 252, 236, 46);
-    ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 5; ctx.strokeRect(x - 118, 252, 236, 46);
-    text(word, x, 279, 27, '#ffffff');
+    const x = 160 + i * 320;
+    ctx.fillStyle = col; ctx.fillRect(x - 160, 212, 320, 78);
+    ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 9; ctx.strokeRect(x - 160, 212, 320, 78);
+    text(word, x, 252, 48, '#ffffff');
   });
   // the ice sheet, bright and saturated so stones pop
   ctx.fillStyle = grad(0, 298, 0, H, [[0, '#dff7ff'], [0.35, '#ffffff'], [0.75, '#ffffff'], [1, '#dff3ff']]);
@@ -95,35 +96,37 @@ function drawArena(t) {
   // lane lines: centre line, hog line, tee line, back line
   ctx.strokeStyle = '#0b3d91'; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(30, 540); ctx.lineTo(1250, 500); ctx.stroke();
-  ctx.strokeStyle = '#e8002d'; ctx.lineWidth = 11;
+  ctx.strokeStyle = '#ff4d6d'; ctx.lineWidth = 11;
   ctx.beginPath(); ctx.moveTo(395, 330); ctx.lineTo(415, 700); ctx.stroke();
   ctx.strokeStyle = '#0b3d91'; ctx.lineWidth = 7;
   ctx.beginPath(); ctx.moveTo(HOUSE.x, 320); ctx.lineTo(HOUSE.x, 690); ctx.stroke();
   ctx.strokeStyle = '#ffb703'; ctx.lineWidth = 7;
   ctx.beginPath(); ctx.moveTo(1185, 330); ctx.lineTo(1195, 690); ctx.stroke();
-  // saturated side boards framing the sheet, sponsor ticker below
-  const boardCols = ['#e8002d', '#ffd23e', '#0077ff', '#00c853', '#ff6b00', '#00c2ff'];
+  // fat saturated side boards framing the sheet, sponsor ticker below
+  const boardCols = ['#ff4d6d', '#ffd23e', '#00c2ff', '#00e676', '#ff6b00', '#00c2ff'];
   for (let i = 0; i < 6; i++) {
     ctx.fillStyle = boardCols[i];
-    ctx.fillRect(0, 298 + i * 66, 26, 66);
-    ctx.fillRect(W - 26, 298 + i * 66, 26, 66);
+    ctx.fillRect(0, 298 + i * 64, 46, 64);
+    ctx.fillRect(W - 46, 298 + i * 64, 46, 64);
   }
-  ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 4;
-  ctx.strokeRect(0, 298, 26, 392); ctx.strokeRect(W - 26, 298, 26, 392);
-  ctx.fillStyle = '#ffd23e'; ctx.fillRect(0, 690, W, 30);
+  ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 6;
+  ctx.strokeRect(0, 298, 46, 384); ctx.strokeRect(W - 46, 298, 46, 384);
+  ctx.fillStyle = '#ffd23e'; ctx.fillRect(0, 682, W, 38);
+  ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 5; ctx.strokeRect(0, 682, W, 38);
   const ads = ['ICE!', 'SWEEP!', 'BUTTON!', 'GRANITE!', 'GLORY!', 'HURRY HARD!'];
-  ads.forEach((a, i) => text(a, 110 + i * 215, 706, 21, ['#ffffff', '#ffffff', '#ffffff'][i % 3]));
+  ads.forEach((a, i) => text(a, 110 + i * 215, 702, 25, '#ffffff'));
 }
 
 /* ---- the house: giant concentric target, readable at a glance ---- */
 function drawHouse(pulse) {
-  const cols = ['#0077ff', '#ffffff', '#e8002d', '#ffffff'];
+  const cols = ['#00c2ff', '#ffffff', '#ff4d6d', '#ffffff'];
   for (let i = 0; i < 4; i++) {
     const r = RING[i] * (1 + (pulse || 0) * 0.012 * Math.sin(performance.now() / 280 - i));
-    ellipse(HOUSE.x, HOUSE.y, r, r * 0.62, cols[i], '#06275e', 6);
+    ellipse(HOUSE.x, HOUSE.y, r, r * 0.62, cols[i], '#06275e', 11);
   }
-  ellipse(HOUSE.x, HOUSE.y, 13, 8, '#e8002d', '#06275e', 3);
-  text('THE HOUSE', HOUSE.x, HOUSE.y + 112, 27, '#0b3d91');
+  ellipse(HOUSE.x, HOUSE.y, 21, 13, '#ff4d6d', '#06275e', 5);
+  rrect(HOUSE.x - 118, HOUSE.y - 196, 236, 46, 14, '#ffffff', '#0a1c38', 5);
+  text('THE HOUSE', HOUSE.x, HOUSE.y - 172, 32, '#0b3d91');
 }
 
 /* ---- a granite stone: polished body, bold handle, hard outline ---- */
@@ -144,7 +147,7 @@ function drawStone(x, y, r, team, spin, lift) {
     ctx.fill();
   }
   // coloured band + handle, the team identity
-  const col = team === 'red' ? '#e8002d' : '#ffb703';
+  const col = team === 'red' ? '#ff4d6d' : '#ffb703';
   const dark = team === 'red' ? '#8f001b' : '#b57a00';
   ellipse(x, yy - r * 0.18, r * 0.72, r * 0.40, col, '#0a1c38', Math.max(3, r / 11));
   ctx.save();
@@ -160,56 +163,56 @@ function drawCurler(x, y, s, kit, pose, t) {
   const bob = Math.sin(t * 6 + x) * 3 * s;
   ctx.save(); ctx.translate(x, y + bob); ctx.scale(s, s);
   ctx.lineCap = 'round';
-  const skin = '#f2b183', dark = '#0a1c38';
+  const skin = '#f2b183', dark = '#448aff';
   if (pose === 'sweep') {
     // leaning hard over the broom, legs driving
-    ctx.strokeStyle = dark; ctx.lineWidth = 17;
+    ctx.strokeStyle = dark; ctx.lineWidth = 20;
     ctx.beginPath(); ctx.moveTo(-6, -52); ctx.lineTo(-34, 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-6, -52); ctx.lineTo(26, -4); ctx.stroke();
-    ctx.strokeStyle = kit; ctx.lineWidth = 30;
+    ctx.strokeStyle = kit; ctx.lineWidth = 36;
     ctx.beginPath(); ctx.moveTo(-8, -58); ctx.lineTo(30, -108); ctx.stroke();
-    ctx.strokeStyle = skin; ctx.lineWidth = 13;
+    ctx.strokeStyle = skin; ctx.lineWidth = 15;
     ctx.beginPath(); ctx.moveTo(24, -102); ctx.lineTo(66, -66); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(18, -96); ctx.lineTo(52, -44); ctx.stroke();
     // broom shaft + head on the ice
-    ctx.strokeStyle = '#7a4a12'; ctx.lineWidth = 8;
+    ctx.strokeStyle = '#7a4a12'; ctx.lineWidth = 11;
     ctx.beginPath(); ctx.moveTo(44, -92); ctx.lineTo(96, 6); ctx.stroke();
-    rrect(66, -4, 62, 17, 6, '#ffd23e', dark, 4);
-    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(42, -122, 19, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = dark; ctx.lineWidth = 4; ctx.stroke();
+    rrect(58, -6, 78, 23, 7, '#ffd23e', '#0a1c38', 4);
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(42, -122, 25, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 4; ctx.stroke();
     ctx.fillStyle = kit; ctx.beginPath(); ctx.arc(42, -130, 20, Math.PI, Math.PI * 2); ctx.fill();
-    rrect(38, -136, 34, 9, 4, kit, dark, 3);
+    rrect(38, -136, 34, 9, 4, kit, '#0a1c38', 3);
   } else if (pose === 'throw') {
     // deep lunge delivery, arm extended with the stone
-    ctx.strokeStyle = dark; ctx.lineWidth = 17;
+    ctx.strokeStyle = dark; ctx.lineWidth = 20;
     ctx.beginPath(); ctx.moveTo(-4, -46); ctx.lineTo(52, -12); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-4, -46); ctx.lineTo(-72, -6); ctx.stroke();
-    ctx.strokeStyle = kit; ctx.lineWidth = 30;
+    ctx.strokeStyle = kit; ctx.lineWidth = 36;
     ctx.beginPath(); ctx.moveTo(-6, -52); ctx.lineTo(18, -104); ctx.stroke();
-    ctx.strokeStyle = skin; ctx.lineWidth = 13;
+    ctx.strokeStyle = skin; ctx.lineWidth = 15;
     ctx.beginPath(); ctx.moveTo(14, -98); ctx.lineTo(78, -44); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(8, -92); ctx.lineTo(-38, -58); ctx.stroke();
-    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(30, -120, 19, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = dark; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(30, -120, 25, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 4; ctx.stroke();
     ctx.fillStyle = kit; ctx.beginPath(); ctx.arc(30, -128, 20, Math.PI, Math.PI * 2); ctx.fill();
-    rrect(26, -134, 34, 9, 4, kit, dark, 3);
+    rrect(26, -134, 34, 9, 4, kit, '#0a1c38', 3);
   } else {
     // skip standing in the house, broom raised, calling the shot
-    ctx.strokeStyle = dark; ctx.lineWidth = 17;
+    ctx.strokeStyle = dark; ctx.lineWidth = 20;
     ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(-20, 0); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(22, 0); ctx.stroke();
-    ctx.strokeStyle = kit; ctx.lineWidth = 31;
+    ctx.strokeStyle = kit; ctx.lineWidth = 37;
     ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(2, -118); ctx.stroke();
-    ctx.strokeStyle = skin; ctx.lineWidth = 13;
+    ctx.strokeStyle = skin; ctx.lineWidth = 15;
     ctx.beginPath(); ctx.moveTo(2, -110); ctx.lineTo(48, -150); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, -106); ctx.lineTo(-40, -76); ctx.stroke();
-    ctx.strokeStyle = '#7a4a12'; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(48, -196); ctx.lineTo(48, -96); ctx.stroke();
-    rrect(20, -216, 56, 20, 6, '#ffd23e', dark, 4);
-    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(4, -140, 19, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = dark; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = '#7a4a12'; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.moveTo(48, -172); ctx.lineTo(48, -96); ctx.stroke();
+    rrect(12, -198, 72, 26, 7, '#ffd23e', '#0a1c38', 4);
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(4, -140, 25, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0a1c38'; ctx.lineWidth = 4; ctx.stroke();
     ctx.fillStyle = kit; ctx.beginPath(); ctx.arc(4, -148, 20, Math.PI, Math.PI * 2); ctx.fill();
-    rrect(0, -154, 34, 9, 4, kit, dark, 3);
+    rrect(0, -154, 34, 9, 4, kit, '#0a1c38', 3);
   }
   ctx.restore();
 }
@@ -345,16 +348,16 @@ function drawHUD() {
   text('END ' + Math.min(G.end, 4) + ' / 4', 128, 84, 22, '#ffffff');
   for (let i = 0; i < 8; i++) {
     const x = 232 + i * 30;
-    ellipse(x, 84, 11, 8, i < G.thrown ? (i % 2 ? '#ffb703' : '#e8002d') : 'rgba(255,255,255,0.25)', '#0a1c38', 2);
+    ellipse(x, 84, 11, 8, i < G.thrown ? (i % 2 ? '#ffb703' : '#ff4d6d') : 'rgba(255,255,255,0.25)', '#0a1c38', 2);
   }
   rrect(180, 634, 920, 46, 14, 'rgba(255,255,255,0.96)', '#0a1c38', 3);
   text(G.msg, 640, 658, 24, '#ffffff');
   if (G.phase === 'aim') {
-    rrect(60, 380, 34, 250, 12, 'rgba(255,255,255,0.92)', '#0a1c38', 3);
+    rrect(84, 380, 34, 250, 12, 'rgba(255,255,255,0.92)', '#0a1c38', 3);
     const ph = 238 * G.power;
-    ctx.fillStyle = grad(0, 618, 0, 392, [[0, '#06d6a0'], [0.6, '#ffd23e'], [1, '#e8002d']]);
-    ctx.fillRect(66, 618 - ph, 22, ph);
-    text('POWER', 77, 356, 19, '#ffffff');
+    ctx.fillStyle = grad(0, 618, 0, 392, [[0, '#06d6a0'], [0.6, '#ffd23e'], [1, '#ff4d6d']]);
+    ctx.fillRect(90, 618 - ph, 22, ph);
+    text('POWER', 101, 356, 19, '#ffffff');
   }
   if (G.phase === 'slide') {
     text(G.sweep > 0.1 ? 'SWEEPING! HURRY HARD!' : 'HOLD SPACE / CLICK TO SWEEP!',
@@ -367,66 +370,57 @@ function sceneStones(list) { for (const [x, y, team, r] of list) drawStone(x, y,
 function drawCover(t) {
   drawArena(t); drawHouse(1);
   sceneStones([
-    [HOUSE.x - 18, HOUSE.y + 6, 'red', 40], [HOUSE.x + 92, HOUSE.y - 34, 'gold', 38],
-    [HOUSE.x - 118, HOUSE.y + 44, 'gold', 36], [820, 520, 'red', 36],
-    [640, 470, 'red', 34], [470, 560, 'gold', 34],
+    [HOUSE.x - 20, HOUSE.y + 8, 'red', 62], [HOUSE.x + 140, HOUSE.y - 52, 'gold', 56],
+    [HOUSE.x - 172, HOUSE.y + 62, 'gold', 54],
   ]);
-  drawCurler(560, 560, 1.42, '#e8002d', 'sweep', t);
-  drawCurler(700, 470, 1.3, '#e8002d', 'sweep', t + 2);
-  iceSpray(680, 545, 26, t); iceSpray(820, 455, 20, t + 1);
-  drawCurler(HOUSE.x + 173, HOUSE.y + 78, 1.18, '#ffb703', 'skip', t);
-  drawCurler(215, 610, 1.48, '#e8002d', 'throw', t);
-  drawStone(300, 566, 40, 'red', 0.4);
-  text('GRANITE GLORY', 640, 118, 92, '#ffd23e');
-  text('CHAMPIONSHIP CURLING', 640, 182, 44, '#ffffff');
-  rrect(390, 596, 500, 52, 16, '#e8002d', '#0a1c38', 4);
-  text('DRAW · GUARD · TAKE OUT · SWEEP!', 640, 623, 27, '#ffffff');
+  // foreground giants, cropped by the frame edge like a poster
+  drawCurler(430, 605, 2.05, '#ff4d6d', 'sweep', t);
+  iceSpray(610, 640, 40, t);
+  drawCurler(170, 675, 2.2, '#ff4d6d', 'throw', t);
+  drawStone(300, 612, 64, 'red', 0.4);
+  text('GRANITE GLORY', 640, 92, 96, '#ffd23e');
+  rrect(380, 612, 560, 56, 18, '#ff4d6d', '#0a1c38', 6);
+  text('DRAW · GUARD · TAKE OUT · SWEEP!', 660, 641, 30, '#ffffff');
 }
 function drawThrow(t) {
   drawArena(t); drawHouse(1);
-  sceneStones([[HOUSE.x + 40, HOUSE.y - 20, 'gold', 38], [HOUSE.x - 96, HOUSE.y + 40, 'gold', 36],
-    [860, 430, 'gold', 34]]);
-  // dotted aim line with curl bend
-  for (let i = 0; i < 26; i++) {
-    const p = i / 26;
-    const x = lerp(HACK.x + 60, HOUSE.x - 10, p);
-    const y = lerp(HACK.y - 6, HOUSE.y + 4, p) + Math.sin(p * Math.PI) * -34;
-    ellipse(x, y, 9 - p * 3, 6 - p * 2, i % 2 ? '#e8002d' : '#ffffff', '#0a1c38', 2);
+  sceneStones([[HOUSE.x + 60, HOUSE.y - 30, 'gold', 58], [HOUSE.x - 150, HOUSE.y + 60, 'gold', 54]]);
+  // fat dotted aim line with curl bend, into the giant house
+  for (let i = 0; i < 22; i++) {
+    const p = i / 22;
+    const x = lerp(420, HOUSE.x - 16, p);
+    const y = lerp(600, HOUSE.y + 6, p) + Math.sin(p * Math.PI) * -46;
+    ellipse(x, y, 15 - p * 5, 10 - p * 3, i % 2 ? '#ff4d6d' : '#ffffff', '#0a1c38', 4);
   }
-  drawCurler(210, 618, 1.72, '#e8002d', 'throw', t);
-  drawStone(312, 562, 46, 'red', 0.4);
-  drawCurler(430, 600, 1.36, '#e8002d', 'sweep', t);
-  drawCurler(540, 520, 1.24, '#e8002d', 'sweep', t + 1);
-  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.18, '#ffb703', 'skip', t);
+  drawCurler(205, 700, 2.45, '#ff4d6d', 'throw', t);
+  drawStone(425, 628, 78, 'red', 0.4);
+  drawCurler(600, 660, 1.8, '#ff4d6d', 'sweep', t);
   G.phase = 'aim'; G.power = 0.78; G.msg = 'RELEASE AT THE PERFECT WEIGHT…';
   drawHUD();
-  text('THE DELIVERY', 640, 118, 64, '#ffffff');
+  text('THE DELIVERY', 770, 92, 76, '#ffffff');
 }
 function drawSweep(t) {
   drawArena(t); drawHouse(1);
-  sceneStones([[HOUSE.x - 30, HOUSE.y + 10, 'gold', 38], [HOUSE.x + 105, HOUSE.y + 30, 'red', 36]]);
-  // hero stone racing down the sheet, spray flying
+  sceneStones([[HOUSE.x - 40, HOUSE.y + 14, 'gold', 58], [HOUSE.x + 150, HOUSE.y + 44, 'red', 54]]);
+  // hero stone racing into the giant house, spray flying
   for (let i = 1; i <= 5; i++)
-    ellipse(660 - i * 46, 540 - i * 7, 44 - i * 4, 30 - i * 3, 'rgba(160,220,255,' + (0.34 - i * 0.05) + ')');
-  drawStone(660, 540, 58, 'red', t * 2);
-  drawCurler(560, 585, 1.78, '#e8002d', 'sweep', t);
-  drawCurler(790, 500, 1.62, '#e8002d', 'sweep', t + 2);
-  iceSpray(700, 560, 44, t); iceSpray(880, 492, 36, t + 1);
-  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.18, '#e8002d', 'skip', t);
+    ellipse(520 - i * 52, 585 - i * 8, 62 - i * 6, 42 - i * 4, 'rgba(120,210,255,' + (0.4 - i * 0.06) + ')');
+  drawStone(500, 578, 76, 'red', t * 2);
+  drawCurler(320, 638, 2.25, '#ff4d6d', 'sweep', t);
+  drawCurler(745, 622, 2.05, '#ff4d6d', 'sweep', t + 2);
+  iceSpray(620, 640, 60, t); iceSpray(880, 610, 48, t + 1);
   G.phase = 'slide'; G.sweep = 1; G.msg = 'SWEEP! SWEEP! CARRY IT TO THE BUTTON!';
   drawHUD();
-  text('HURRY HARD!', 640, 118, 72, '#ffd23e');
+  text('HURRY HARD!', 770, 92, 80, '#ffd23e');
 }
 function drawVictory(t) {
   drawArena(t); drawHouse(1);
   sceneStones([
-    [HOUSE.x, HOUSE.y, 'red', 48], [HOUSE.x - 78, HOUSE.y + 38, 'red', 40],
-    [HOUSE.x + 84, HOUSE.y - 30, 'red', 40], [HOUSE.x + 150, HOUSE.y + 66, 'gold', 36],
-    [HOUSE.x - 168, HOUSE.y - 44, 'gold', 36],
+    [HOUSE.x, HOUSE.y, 'red', 68], [HOUSE.x - 128, HOUSE.y + 56, 'red', 58],
+    [HOUSE.x + 132, HOUSE.y - 46, 'red', 58], [HOUSE.x + 205, HOUSE.y + 82, 'gold', 50],
   ]);
-  drawCurler(430, 600, 1.68, '#e8002d', 'skip', t);
-  drawCurler(600, 620, 1.58, '#e8002d', 'skip', t + 1);
-  drawCurler(760, 600, 1.68, '#e8002d', 'sweep', t);
+  drawCurler(235, 700, 2.15, '#ff4d6d', 'skip', t);
+  drawCurler(480, 710, 2.0, '#ff4d6d', 'skip', t + 1);
   // confetti storm
   seed = 31337;
   for (let i = 0; i < 240; i++) {
@@ -435,9 +429,9 @@ function drawVictory(t) {
     ctx.fillStyle = ['#ffd23e', '#ff4d6d', '#3ee6ff', '#06d6a0', '#ffffff'][i % 5];
     ctx.fillRect(-7, -3, 14, 6); ctx.restore();
   }
-  text('CHAMPIONS!', 640, 112, 88, '#ffd23e');
-  rrect(340, 150, 600, 74, 18, 'rgba(255,255,255,0.97)', '#0a1c38', 5);
-  text('YOU WIN 7 — 3 · THREE ON THE BUTTON!', 640, 188, 34, '#ffffff');
+  text('CHAMPIONS!', 640, 92, 96, '#ffd23e');
+  rrect(280, 596, 720, 62, 18, 'rgba(255,255,255,0.97)', '#0a1c38', 6);
+  text('YOU WIN 7 — 3 · THREE ON THE BUTTON!', 640, 628, 32, '#ffffff');
 }
 function drawGame(t) {
   drawArena(t); drawHouse(1);
@@ -446,19 +440,19 @@ function drawGame(t) {
       const p = i / 24;
       const x = lerp(HACK.x + 46, HOUSE.x, p);
       const y = lerp(HACK.y, G.aimY, p) + Math.sin(p * Math.PI) * -26;
-      ellipse(x, y, 8 - p * 3, 5 - p * 2, i % 2 ? '#e8002d' : '#ffffff', '#0a1c38', 2);
+      ellipse(x, y, 8 - p * 3, 5 - p * 2, i % 2 ? '#ff4d6d' : '#ffffff', '#0a1c38', 2);
     }
-    drawCurler(205, 612, 1.45, '#e8002d', 'throw', t);
-    drawStone(HACK.x + 58, HACK.y + 16, 40, 'red', 0.4);
+    drawCurler(205, 665, 2.1, '#ff4d6d', 'throw', t);
+    drawStone(HACK.x + 72, HACK.y + 22, 54, 'red', 0.4);
   }
   for (const s of G.stones) if (!s.out) drawStone(s.x, s.y, STONE_R, s.team, s.spin);
   const moving = G.stones.find(s => s.moving);
   if (moving) {
-    drawCurler(moving.x - 105, moving.y + 52, 1.25, moving.team === 'red' ? '#e8002d' : '#ffb703', 'sweep', t);
-    drawCurler(moving.x + 118, moving.y - 26, 1.15, moving.team === 'red' ? '#e8002d' : '#ffb703', 'sweep', t + 2);
+    drawCurler(moving.x - 140, moving.y + 70, 1.8, moving.team === 'red' ? '#ff4d6d' : '#ffb703', 'sweep', t);
+    drawCurler(moving.x + 155, moving.y - 34, 1.65, moving.team === 'red' ? '#ff4d6d' : '#ffb703', 'sweep', t + 2);
     if (G.sweep > 0.1) iceSpray(moving.x + 40, moving.y + 18, 30, t);
   }
-  drawCurler(HOUSE.x + 173, HOUSE.y + 82, 1.05, '#ffb703', 'skip', t);
+  drawCurler(1188, 640, 1.35, '#ffb703', 'skip', t);
   drawHUD();
   if (G.phase === 'over') {
     ctx.fillStyle = 'rgba(4,18,48,0.55)'; ctx.fillRect(0, 0, W, H);
